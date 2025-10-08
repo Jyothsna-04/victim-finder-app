@@ -164,9 +164,16 @@ class IncidentCreate(BaseModel):
 class IncidentUpdate(BaseModel):
     status: Optional[str] = None
 
-# Assignment Model
+# Assignment Models
 class AssignDrone(BaseModel):
     victimId: str
+
+class AssignRescueTeam(BaseModel):
+    victimId: str
+
+class AssignNearest(BaseModel):
+    victimId: str
+    resource_type: Optional[str] = None  # 'drone', 'rescue-team', or None for auto
 
 # ============ Helper Functions ============
 
