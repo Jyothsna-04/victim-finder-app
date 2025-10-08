@@ -85,6 +85,8 @@ class VictimCreate(BaseModel):
 class VictimUpdate(BaseModel):
     status: Optional[str] = None
     assignedDrone: Optional[str] = None
+    assignedRescueTeam: Optional[str] = None
+    assignedResourceType: Optional[str] = None  # 'drone' or 'rescue-team'
 
 # Drone Models
 class Drone(BaseModel):
