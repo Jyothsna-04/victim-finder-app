@@ -74,6 +74,8 @@ class Victim(BaseModel):
     requirements: List[str]  # food, medical, rescue, shelter
     status: str  # pending, in-progress, rescued
     assignedDrone: Optional[str] = None
+    assignedRescueTeam: Optional[str] = None
+    assignedResourceType: Optional[str] = None  # 'drone' or 'rescue-team'
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class VictimCreate(BaseModel):
