@@ -114,6 +114,32 @@ class DroneUpdate(BaseModel):
     status: Optional[str] = None
     assignedVictim: Optional[str] = None
 
+# Rescue Team Models
+class RescueTeam(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    location: Location
+    members: int  # number of team members
+    vehicle_type: str  # ambulance, fire-truck, rescue-van, boat
+    capabilities: List[str]  # medical, fire, search-rescue, water-rescue
+    status: str  # available, busy, returning
+    assignedVictim: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class RescueTeamCreate(BaseModel):
+    name: str
+    location: Location
+    members: int
+    vehicle_type: str
+    capabilities: List[str]
+
+class RescueTeamUpdate(BaseModel):
+    location: Optional[Location] = None
+    members: Optional[int] = None
+    status: Optional[str] = None
+    assignedVictim: Optional[str] = None
+
 # Incident Models
 class Incident(BaseModel):
     model_config = ConfigDict(extra="ignore")
